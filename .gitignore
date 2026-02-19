@@ -30,6 +30,3 @@ Thumbs.db
 # Bun
 bun.lock
 bun.lockb
-
-# Package lock (use bun.lock instead)
-package-lock.json
