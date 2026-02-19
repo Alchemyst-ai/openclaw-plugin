@@ -2,8 +2,14 @@
     "name": "@alchemystai/openclaw-plugin",
     "version": "1.0.0",
     "description": "Alchemyst AI context and memory integration for OpenClaw",
-    "main": "index.ts",
+    "main": "dist/index.js",
     "type": "module",
+    "files": [
+        "dist",
+        "README.md",
+        "openclaw.plugin.json",
+        ".env.example"
+    ],
     "scripts": {
         "build": "rm -rf dist && bun build ./index.ts --outdir ./dist --target node"
     },
