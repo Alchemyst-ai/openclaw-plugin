@@ -1,0 +1,72 @@
+{
+    "id": "openclaw-alchemyst",
+    "name": "OpenClaw Alchemyst",
+    "version": "1.0.0",
+    "description": "Alchemyst AI context and memory integration for OpenClaw",
+    "author": "Alchemyst AI",
+    "kind": "memory",
+    "main": "dist/index.js",
+    "configSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+            "apiKey": {
+                "type": "string",
+                "description": "Alchemyst AI API key"
+            },
+            "withMemory": {
+                "type": "boolean",
+                "default": true,
+                "description": "Enable automatic memory recall"
+            },
+            "similarityThreshold": {
+                "type": "number",
+                "default": 0.7,
+                "description": "Similarity threshold for context retrieval (0-1)"
+            },
+            "minimumSimilarityThreshold": {
+                "type": "number",
+                "default": 0.5,
+                "description": "Minimum similarity threshold for fallback context retrieval (0-1)"
+            },
+            "contextType": {
+                "type": "string",
+                "default": "conversation",
+                "enum": [
+                    "resource",
+                    "conversation",
+                    "instruction"
+                ],
+                "description": "The type of context being stored/retrieved"
+            },
+            "maxMemories": {
+                "type": "number",
+                "default": 10,
+                "description": "Maximum number of memories to inject per turn"
+            },
+            "scope": {
+                "type": "string",
+                "default": "internal",
+                "enum": [
+                    "internal",
+                    "external"
+                ],
+                "description": "Scope of context storage"
+            },
+            "debug": {
+                "type": "boolean",
+                "default": false,
+                "description": "Enable debug logging"
+            }
+        }
+    },
+    "permissions": [
+        "context.read",
+        "context.write",
+        "memory.read",
+        "memory.write",
+        "agent.hooks",
+        "commands.register",
+        "tools.register"
+    ]
+}
