@@ -14,27 +14,35 @@ Perfect memory and context recall for OpenClaw agents.
 
 ### Step 1: Add your API keys
 
-Add both keys to `~/.openclaw/.env` (OpenClaw loads this file automatically):
+Add your keys to `~/.openclaw/.env` (OpenClaw loads this file automatically):
 
 ```bash
 nano ~/.openclaw/.env
 ```
 
 ```env
-OPENAI_API_KEY=your_openai_api_key_here
+# Required - Alchemyst AI API key
 ALCHEMYST_API_KEY=your_alchemyst_api_key_here
+
+# Add whichever model provider you use with OpenClaw
+OPENAI_API_KEY=your_openai_api_key_here
+# GOOGLE_GENERATIVE_AI_API_KEY=your_google_api_key_here
+# ANTHROPIC_API_KEY=your_anthropic_api_key_here
 ```
 
 > Get your Alchemyst API key at [app.alchemyst.ai](https://app.alchemyst.ai) → API Keys.
+> Only `ALCHEMYST_API_KEY` is required by the plugin. Add whichever model provider key matches your OpenClaw setup.
 
 ### Step 2: Install the plugin
 
 Copy the plugin into OpenClaw's extensions folder:
+
 ```bash
 cp -r /path/to/openclaw-alchemyst ~/.openclaw/extensions/alchemyst-memory
 ```
 
 Replace `/path/to/openclaw-alchemyst` with where you downloaded the plugin. For example:
+
 ```bash
 # Cloned to Desktop:
 cp -r ~/Desktop/openclaw-alchemyst ~/.openclaw/extensions/alchemyst-memory
@@ -95,8 +103,8 @@ All configuration is optional — the defaults work out of the box.
 
 | Option | Type | Default | Description |
 |--------|------|---------|-------------|
-| `ALCHEMYST_API_KEY` | env var | required | Your Alchemyst AI API key |
-| `OPENAI_API_KEY` | env var | required | Your OpenAI API key |
+| `ALCHEMYST_API_KEY` | env var | **required** | Your Alchemyst AI API key |
+| Model provider key | env var | **required** | API key for your chosen model provider (OpenAI, Gemini, Anthropic, etc.) |
 | `withMemory` | boolean | `true` | Enable automatic memory recall |
 | `similarityThreshold` | number | `0.7` | Threshold for context retrieval |
 | `minimumSimilarityThreshold` | number | `0.5` | Fallback similarity threshold |
@@ -104,6 +112,16 @@ All configuration is optional — the defaults work out of the box.
 | `contextType` | string | `conversation` | Type of context: `resource`, `conversation`, or `instruction` |
 | `scope` | string | `internal` | Scope of storage: `internal` or `external` |
 | `debug` | boolean | `false` | Enable debug logging |
+
+## Commands
+
+| Command | Description |
+|---------|-------------|
+| `/remember <text>` | Manually store something in memory |
+| `/recall <query>` | Search your stored memories |
+| `openclaw alchemyst-search <query>` | CLI memory search |
+| `openclaw alchemyst-profile` | View memory configuration |
+| `openclaw alchemyst-wipe` | Delete all stored memories |
 
 ## Troubleshooting
 

@@ -1,5 +1,5 @@
 {
-    "name": "openclaw-alchemyst",
+    "name": "@alchemystai/openclaw-plugin",
     "version": "1.0.0",
     "description": "Alchemyst AI context and memory integration for OpenClaw",
     "main": "index.ts",
